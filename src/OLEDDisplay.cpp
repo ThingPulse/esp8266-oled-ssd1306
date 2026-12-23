@@ -51,6 +51,7 @@ OLEDDisplay::OLEDDisplay() {
 #ifdef OLEDDISPLAY_DOUBLE_BUFFER
 	buffer_back = NULL;
 #endif
+	logBuffer = NULL;
 }
 
 OLEDDisplay::~OLEDDisplay() {
@@ -59,11 +60,13 @@ OLEDDisplay::~OLEDDisplay() {
 
 bool OLEDDisplay::allocateBuffer() {
 
+  BufferOffset = getBufferOffset();
+
   logBufferSize = 0;
   logBufferFilled = 0;
   logBufferLine = 0;
   logBufferMaxLines = 0;
-  logBuffer = NULL;
+  if (logBuffer != NULL) { free(logBuffer); logBuffer = NULL; }
 
   if (!connect()) {
     DEBUG_OLEDDISPLAY("[OLEDDISPLAY][init] Can't establish connection to display\n");
@@ -100,8 +103,6 @@ bool OLEDDisplay::allocateBuffer() {
 }
 
 bool OLEDDisplay::init() {
-
-  BufferOffset = getBufferOffset();
 
   if(!allocateBuffer()) {
     return false;
@@ -895,8 +896,7 @@ bool OLEDDisplay::setLogBuffer(){
 		return false;
   
   // we're always starting over
-  if (logBuffer != NULL)
-    free(logBuffer);
+  if (logBuffer != NULL) { free(logBuffer); logBuffer = NULL; }
 
   // figure out how big it needs to be
   uint8_t textHeight = pgm_read_byte(fontData + HEIGHT_POS);
