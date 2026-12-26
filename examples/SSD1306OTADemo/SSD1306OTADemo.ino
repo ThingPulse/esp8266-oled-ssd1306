@@ -82,6 +82,8 @@ SSD1306Wire display(0x3c, SDA, SCL);   // ADDRESS, SDA, SCL  -  SDA and SCL usua
 
 
 void setup() {
+  Serial.begin(115200);
+
   WiFi.begin ( ssid, password );
 
   // Wait for connection
@@ -89,7 +91,9 @@ void setup() {
     delay ( 10 );
   }
 
-  display.init();
+  if (!display.init()) {
+    Serial.println("Display initialization failed");
+  }
   display.flipScreenVertically();
   display.setContrast(255);
 

@@ -69,7 +69,11 @@ const String loremipsum = "Lorem ipsum dolor sit ämet, "
   "äöü-ÄÖÜ/ß€é/çØ.";
 
 void setup() {
-  display.init();
+  Serial.begin(115200);
+
+  if (!display.init()) {
+    Serial.println("Display initialization failed");
+  }
   display.setContrast(255);
   display.setTextAlignment(TEXT_ALIGN_LEFT);
   display.setFont(ArialMT_Plain_16);

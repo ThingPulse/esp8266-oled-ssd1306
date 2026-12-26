@@ -82,7 +82,11 @@ SSD1306Wire display(0x3c, SDA, SCL);   // ADDRESS, SDA, SCL  -  SDA and SCL usua
 
 
 void setup() {
-  display.init();
+  Serial.begin(115200);
+
+  if (!display.init()) {
+    Serial.println("Display initialization failed");
+  }
 
   // display.flipScreenVertically();
 
