@@ -928,9 +928,13 @@ bool OLEDDisplay::setLogBuffer(){
 size_t OLEDDisplay::write(uint8_t c) {
   if (!fontData)
 		return 1;
+
+  // Nothing to draw to before init()/allocateBuffer() or after end()
+  if (!buffer)
+    return 1;
     
   // Create a logBuffer if there isn't one
-	if (!logBufferSize) {
+	if (!logBuffer) {
     // Give up if we can't create a logBuffer somehow
 		if (!setLogBuffer())
       return 1;
@@ -1003,6 +1007,8 @@ size_t OLEDDisplay::write(uint8_t c) {
 size_t OLEDDisplay::write(const char* str) {
   if (str == NULL) return 0;
   size_t length = strlen(str);
+  // Nothing to draw to before init()/allocateBuffer() or after end()
+  if (!buffer) return length;
   // If we write a string, only do the drawLogBuffer at the end, not every time we write a char
   this->inhibitDrawLogBuffer = true;
   for (size_t i = 0; i < length; i++) {
