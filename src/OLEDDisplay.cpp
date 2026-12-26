@@ -966,7 +966,8 @@ size_t OLEDDisplay::write(uint8_t c) {
         // Calculate the new logBufferFilled value
         this->logBufferFilled = logBufferFilled - firstLineEnd;
         // Now move other lines to front of the buffer
-        memcpy(this->logBuffer, &this->logBuffer[firstLineEnd], logBufferFilled);
+        // Source and destination overlap -> memmove() as memcpy() would be undefined behavior
+        memmove(this->logBuffer, &this->logBuffer[firstLineEnd], logBufferFilled);
         // And voila, buffer one line shorter
         this->logBufferLine--;
         break;
