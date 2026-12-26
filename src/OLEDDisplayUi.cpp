@@ -68,8 +68,8 @@ OLEDDisplayUi::OLEDDisplayUi(OLEDDisplay *display) {
   setTimePerTransition(500);
 }
 
-void OLEDDisplayUi::init() {
-  this->display->init();
+bool OLEDDisplayUi::init() {
+  return this->display->init();
 }
 
 void OLEDDisplayUi::setTargetFPS(uint8_t fps){

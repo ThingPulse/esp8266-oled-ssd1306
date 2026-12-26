@@ -123,6 +123,7 @@ void OLEDDisplay::end() {
 }
 
 void OLEDDisplay::resetDisplay(void) {
+  if (!buffer) return;
   clear();
   #ifdef OLEDDISPLAY_DOUBLE_BUFFER
   memset(buffer_back, 1, displayBufferSize);
@@ -139,7 +140,7 @@ OLEDDISPLAY_COLOR OLEDDisplay::getColor() {
 }
 
 void OLEDDisplay::setPixel(int16_t x, int16_t y) {
-  if (x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
+  if (buffer && x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
     switch (color) {
       case WHITE:   buffer[x + (y / 8) * this->width()] |=  (1 << (y & 7)); break;
       case BLACK:   buffer[x + (y / 8) * this->width()] &= ~(1 << (y & 7)); break;
@@ -149,7 +150,7 @@ void OLEDDisplay::setPixel(int16_t x, int16_t y) {
 }
 
 void OLEDDisplay::setPixelColor(int16_t x, int16_t y, OLEDDISPLAY_COLOR color) {
-  if (x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
+  if (buffer && x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
     switch (color) {
       case WHITE:   buffer[x + (y / 8) * this->width()] |=  (1 << (y & 7)); break;
       case BLACK:   buffer[x + (y / 8) * this->width()] &= ~(1 << (y & 7)); break;
@@ -159,7 +160,7 @@ void OLEDDisplay::setPixelColor(int16_t x, int16_t y, OLEDDISPLAY_COLOR color) {
 }
 
 void OLEDDisplay::clearPixel(int16_t x, int16_t y) {
-  if (x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
+  if (buffer && x >= 0 && x < this->width() && y >= 0 && y < this->height()) {
     switch (color) {
       case BLACK:   buffer[x + (y >> 3) * this->width()] |=  (1 << (y & 7)); break;
       case WHITE:   buffer[x + (y >> 3) * this->width()] &= ~(1 << (y & 7)); break;
@@ -393,6 +394,7 @@ void OLEDDisplay::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
 }
 
 void OLEDDisplay::drawHorizontalLine(int16_t x, int16_t y, int16_t length) {
+  if (!buffer) return;
   if (y < 0 || y >= this->height()) { return; }
 
   if (x < 0) {
@@ -426,6 +428,7 @@ void OLEDDisplay::drawHorizontalLine(int16_t x, int16_t y, int16_t length) {
 }
 
 void OLEDDisplay::drawVerticalLine(int16_t x, int16_t y, int16_t length) {
+  if (!buffer) return;
   if (x < 0 || x >= this->width()) return;
 
   if (y < 0) {
@@ -825,6 +828,7 @@ void OLEDDisplay::mirrorScreen() {
 }
 
 void OLEDDisplay::clear(void) {
+  if (!buffer) return;
   memset(buffer, 0, displayBufferSize);
 }
 
@@ -1103,6 +1107,7 @@ void OLEDDisplay::sendInitCommands(void) {
 }
 
 void inline OLEDDisplay::drawInternal(int16_t xMove, int16_t yMove, int16_t width, int16_t height, const uint8_t *data, uint16_t offset, uint16_t bytesInData) {
+  if (!buffer) return;
   if (width < 0 || height < 0) return;
   if (yMove + height < 0 || yMove > this->height())  return;
   if (xMove + width  < 0 || xMove > this->width())   return;

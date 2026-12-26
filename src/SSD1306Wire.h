@@ -102,6 +102,7 @@ class SSD1306Wire : public OLEDDisplay {
     }
 
     void display(void) {
+      if (!buffer) return;
       initI2cIfNeccesary();
       const int x_offset = (128 - this->width()) / 2;
       #ifdef OLEDDISPLAY_DOUBLE_BUFFER
