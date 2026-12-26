@@ -101,6 +101,7 @@ class SH1106Wire : public OLEDDisplay {
     }
 
     void display(void) {
+      if (!buffer) return;
       initI2cIfNeccesary();
       #if defined(OLEDDISPLAY_DOUBLE_BUFFER)
         uint8_t minBoundY = UINT8_MAX;

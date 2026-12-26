@@ -175,8 +175,9 @@ class OLEDDisplayUi {
 
     /**
      * Initialise the display
+     * Returns false if the display could not be initialised, true otherwise.
      */
-    void init();
+    bool init();
 
     /**
      * Configure the internal used target FPS

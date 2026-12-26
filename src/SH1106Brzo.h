@@ -61,6 +61,7 @@ class SH1106Brzo : public OLEDDisplay {
     }
 
     void display(void) {
+      if (!buffer) return;
     #ifdef OLEDDISPLAY_DOUBLE_BUFFER
        uint8_t minBoundY = UINT8_MAX;
        uint8_t maxBoundY = 0;

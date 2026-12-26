@@ -61,6 +61,7 @@ class SSD1306Brzo : public OLEDDisplay {
     }
 
     void display(void) {
+      if (!buffer) return;
       const int x_offset = (128 - this->width()) / 2;
 
     #ifdef OLEDDISPLAY_DOUBLE_BUFFER
