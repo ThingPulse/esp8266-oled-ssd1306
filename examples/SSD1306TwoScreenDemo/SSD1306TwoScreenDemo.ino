@@ -50,8 +50,12 @@ void setup() {
 
 
   // Initialising the UI will init the display too.
-  display.init();
-  display2.init();
+  if (!display.init()) {
+    Serial.println("Display 1 initialization failed");
+  }
+  if (!display2.init()) {
+    Serial.println("Display 2 initialization failed");
+  }
 
   // This will make sure that multiple instances of a display driver
   // running on different ports will work together transparently

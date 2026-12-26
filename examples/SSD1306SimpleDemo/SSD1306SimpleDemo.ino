@@ -85,7 +85,9 @@ void setup() {
 
 
   // Initialising the UI will init the display too.
-  display.init();
+  if (!display.init()) {
+    Serial.println("Display initialization failed");
+  }
 
   display.flipScreenVertically();
   display.setFont(ArialMT_Plain_10);

@@ -194,7 +194,11 @@ void printBuffer(void) {
 }
 
 void setup() {
-  display.init();
+  Serial.begin(115200);
+
+  if (!display.init()) {
+    Serial.println("Display initialization failed");
+  }
 
   // display.flipScreenVertically();
 

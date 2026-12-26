@@ -175,7 +175,9 @@ void setup() {
   ui.setOverlays(overlays, overlaysCount);
 
   // Initialising the UI will init the display too.
-  ui.init();
+  if (!ui.init()) {
+    Serial.println("Display initialization failed");
+  }
 
   display.flipScreenVertically();
 
