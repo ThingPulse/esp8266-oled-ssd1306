@@ -1138,14 +1138,17 @@ void inline OLEDDisplay::drawInternal(int16_t xMove, int16_t yMove, int16_t widt
 //    int16_t yScreenPos = yMove + yOffset;
     int16_t dataPos    = xPos  + yPos;
 
-    if (dataPos >=  0  && dataPos < displayBufferSize &&
+    // Include the page just above the display, its pixels can reach down into the first page
+    if (dataPos >= -(int16_t)this->width() && dataPos < displayBufferSize &&
         xPos    >=  0  && xPos    < this->width() ) {
 
       if (yOffset >= 0) {
-        switch (this->color) {
-          case WHITE:   buffer[dataPos] |= currentByte << yOffset; break;
-          case BLACK:   buffer[dataPos] &= ~(currentByte << yOffset); break;
-          case INVERSE: buffer[dataPos] ^= currentByte << yOffset; break;
+        if (dataPos >= 0) {
+          switch (this->color) {
+            case WHITE:   buffer[dataPos] |= currentByte << yOffset; break;
+            case BLACK:   buffer[dataPos] &= ~(currentByte << yOffset); break;
+            case INVERSE: buffer[dataPos] ^= currentByte << yOffset; break;
+          }
         }
 
         if (dataPos < (displayBufferSize - this->width())) {
